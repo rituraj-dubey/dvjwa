@@ -1,8 +1,9 @@
-FROM openjdk:8
+FROM eclipse-temurin:8-jdk
 MAINTAINER Abhisek Datta <abhisek@appsecco.com>
 
 RUN apt-get update
 RUN apt-get install -y default-mysql-client
+RUN apt-get install -y dnsutils iputils-ping
 RUN apt-get install -y maven
 
 WORKDIR /app
