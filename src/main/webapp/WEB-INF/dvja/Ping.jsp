@@ -25,6 +25,15 @@
 
                          <s:submit cssClass="btn btn-primary"/>
                     </s:form>
+
+                    <s:form action="pingLookup" method="post" theme="bootstrap">
+                        <s:textfield
+                            label="Hostname"
+                            name="address"
+                            placeholder="Enter hostname to look up"/>
+
+                        <s:submit value="DNS Lookup" cssClass="btn btn-primary"/>
+                    </s:form>
                 </div>
             </div>
          </div>

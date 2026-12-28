@@ -71,6 +71,10 @@
             <result>/WEB-INF/dvja/Ping.jsp</result>
         </action>
 
+        <action name="pingLookup" class="com.appsecco.dvja.controllers.PingAction" method="lookup">
+            <interceptor-ref name="authenticationStack"/>
+        </action>
+
         <action name="dnsLookup" class="com.appsecco.dvja.controllers.DnsLookupAction">
             <interceptor-ref name="authenticationStack"/>
         </action>

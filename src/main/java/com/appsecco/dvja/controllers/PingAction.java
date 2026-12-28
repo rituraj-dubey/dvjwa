@@ -40,6 +40,13 @@ public class PingAction extends BaseController {
         return SUCCESS;
     }
 
+    public String lookup() throws IOException {
+        DnsLookupAction dnsLookup = new DnsLookupAction();
+        dnsLookup.setHostname(getAddress());
+
+        return dnsLookup.execute();
+    }
+
     private void doExecCommand() throws IOException {
         Runtime runtime = Runtime.getRuntime();
         String[] command = { "/bin/bash", "-c", "ping -t 5 -c 5 " + getAddress() };
