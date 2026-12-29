@@ -71,6 +71,20 @@
             <result>/WEB-INF/dvja/Ping.jsp</result>
         </action>
 
+        <action name="downloadReport" class="com.appsecco.dvja.controllers.DownloadReportAction">
+            <interceptor-ref name="authenticationStack"/>
+            <result name="missing" type="httpheader">
+                <param name="error">400</param>
+                <param name="errorMessage">Missing parameter: filename</param>
+            </result>
+            <result name="input" type="httpheader">
+                <param name="status">404</param>
+            </result>
+            <result type="stream">
+                <param name="contentType">text/plain</param>
+            </result>
+        </action>
+
         <action name="pingLookup" class="com.appsecco.dvja.controllers.PingAction" method="lookup">
             <interceptor-ref name="authenticationStack"/>
         </action>
